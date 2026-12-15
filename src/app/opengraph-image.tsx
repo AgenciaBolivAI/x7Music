@@ -22,11 +22,11 @@ export default function OpengraphImage() {
             padding: '0 56px',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'baseline', fontSize: 96, fontWeight: 800, letterSpacing: -2 }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', fontSize: 76 }}>
             <span style={{ color: '#fff' }}>X7</span>
-            <span style={{ color: '#3B82F6', marginLeft: 12 }}>HUB</span>
+            <span style={{ color: '#3B82F6', marginLeft: 20 }}>HUB</span>
           </div>
-          <div style={{ color: '#CBD5E1', fontSize: 24, letterSpacing: 6, marginTop: 10 }}>X7 MUSIC GROUP</div>
+          <div style={{ display: 'flex', color: '#CBD5E1', fontSize: 19, letterSpacing: 4, marginTop: 14 }}>X7 MUSIC GROUP</div>
         </div>
 
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 72px' }}>
