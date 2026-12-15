@@ -3,7 +3,7 @@
 import { useState, FormEvent } from 'react';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
-import { createClient } from '@/lib/supabase/client';
+import { forgotPassword } from '@/api/authApi';
 import { useLanguage } from '@/context/LanguageContext';
 
 const ForgotPasswordPage = () => {
@@ -16,9 +16,8 @@ const ForgotPasswordPage = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      const supabase = createClient();
-      const redirectTo = `${window.location.origin}/auth/callback?next=/reset-password`;
-      await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+      // Sent by X7's own email (see /api/auth/forgot-password).
+      await forgotPassword(email);
       // Always show success (don't reveal whether the email exists).
       setSent(true);
       toast.success('Check your email for a reset link');

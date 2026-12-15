@@ -35,11 +35,28 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const loadProfile = async () => {
     const { data: { user: authUser } } = await supabase.auth.getUser();
     if (!authUser) { setUser(null); return; }
-    const { data: p } = await supabase
+    // Read the full profile; if that fails (e.g. a column not migrated yet) fall back to the
+    // core fields so an admin is never demoted to "client" by a schema mismatch.
+    type ProfileRow = {
+      first_name?: string; last_name?: string; role?: string; company?: string | null; phone?: string | null;
+      avatar_url?: string | null; artist_id?: string | null; department?: string | null;
+    };
+    let p: ProfileRow | null = null;
+    const full = await supabase
       .from('profiles')
       .select('first_name, last_name, role, company, phone, avatar_url, artist_id, department')
       .eq('id', authUser.id)
       .maybeSingle();
+    if (full.error) {
+      const core = await supabase
+        .from('profiles')
+        .select('first_name, last_name, role, company, phone, avatar_url')
+        .eq('id', authUser.id)
+        .maybeSingle();
+      p = (core.data as ProfileRow | null) ?? null;
+    } else {
+      p = (full.data as ProfileRow | null) ?? null;
+    }
     setUser({
       id: authUser.id,
       email: authUser.email ?? '',
