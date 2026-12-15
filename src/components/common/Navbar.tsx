@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Menu, X, User, LogOut, LayoutDashboard } from 'lucide-react';
+import { Menu, X, User, LogOut, LayoutDashboard, Sun, Moon } from 'lucide-react';
+import { useTheme } from '@/components/common/theme';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import clsx from 'clsx';
@@ -13,6 +14,7 @@ const Navbar = () => {
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const { language, setLanguage, t } = useLanguage();
+  const { dark, toggle: toggleTheme } = useTheme();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -63,6 +65,14 @@ const Navbar = () => {
               className="text-xs font-mono text-brand-gray-muted hover:text-white border border-brand-gray-light rounded px-2 py-1 transition-colors"
             >
               {language === 'es' ? 'EN' : 'ES'}
+            </button>
+            <button
+              onClick={toggleTheme}
+              aria-label={dark ? t('hub.top.light') : t('hub.top.dark')}
+              title={dark ? t('hub.top.light') : t('hub.top.dark')}
+              className="p-1.5 rounded-lg text-brand-gray-muted hover:text-white hover:bg-white/5 transition-colors"
+            >
+              {dark ? <Sun size={18} /> : <Moon size={18} />}
             </button>
 
             <Link href="/book" className="btn-primary py-2 text-sm">
@@ -122,13 +132,23 @@ const Navbar = () => {
             )}
           </div>
 
-          {/* Mobile hamburger */}
-          <button
-            className="lg:hidden text-brand-gray-muted hover:text-white"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* Mobile: theme toggle + hamburger */}
+          <div className="lg:hidden flex items-center gap-2">
+            <button
+              onClick={toggleTheme}
+              aria-label={dark ? t('hub.top.light') : t('hub.top.dark')}
+              className="p-1.5 rounded-lg text-brand-gray-muted hover:text-white"
+            >
+              {dark ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
+            <button
+              className="text-brand-gray-muted hover:text-white"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label={isOpen ? t('hub.top.closeMenu') : t('hub.top.menu')}
+            >
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </div>
 

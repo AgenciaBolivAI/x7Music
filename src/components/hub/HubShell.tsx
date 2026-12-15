@@ -8,6 +8,7 @@ import { useAuth } from '@/context/AuthContext';
 import { getUnreadCount } from '@/api/messageApi';
 import { hub, type HubNote } from '@/api/hubApi';
 import AgentWidget from '@/components/agent/AgentWidget';
+import { useTheme } from '@/components/common/theme';
 import { NAV, activeItem, activeTab, type HubRoleKey } from './nav';
 import { useHub, Avatar } from './ui';
 
@@ -43,7 +44,7 @@ export default function HubShell({ area, children }: { area: 'admin' | 'portal';
   const tab = activeTab(current, pathname);
 
   const [drawer, setDrawer] = useState(false);
-  const [dark, setDark] = useState(false);
+  const { dark, toggle: toggleTheme } = useTheme();
   const [bellOpen, setBellOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [notes, setNotes] = useState<HubNote[]>([]);
@@ -51,7 +52,6 @@ export default function HubShell({ area, children }: { area: 'admin' | 'portal';
   const bellRef = useClickAway(() => setBellOpen(false));
   const menuRef = useClickAway(() => setMenuOpen(false));
 
-  useEffect(() => { setDark(localStorage.getItem('x7_hub_theme') === 'dark'); }, []);
   useEffect(() => { setDrawer(false); setBellOpen(false); setMenuOpen(false); }, [pathname]);
   useEffect(() => {
     const load = () => {
@@ -62,12 +62,6 @@ export default function HubShell({ area, children }: { area: 'admin' | 'portal';
     const id = setInterval(load, 60_000);
     return () => clearInterval(id);
   }, [area]);
-
-  const toggleTheme = () => {
-    const next = !dark;
-    setDark(next);
-    localStorage.setItem('x7_hub_theme', next ? 'dark' : 'light');
-  };
 
   const title =
     role === 'admin' ? h('titles.admin')
@@ -113,7 +107,7 @@ export default function HubShell({ area, children }: { area: 'admin' | 'portal';
   );
 
   return (
-    <div className={`hub hub-shell font-hub min-h-screen flex ${dark ? 'dark' : ''}`}>
+    <div className="hub-shell font-hub min-h-screen flex">
       {/* Desktop sidebar */}
       <div className="hidden lg:block bg-hub-nav shrink-0">
         <div className="sticky top-0 h-screen">{sidebar}</div>

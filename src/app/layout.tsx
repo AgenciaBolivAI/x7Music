@@ -38,10 +38,17 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: 'X7 Music Group', description },
 };
 
+const THEME_BOOT =
+  "(function(){try{var s=localStorage.getItem('x7_hub_theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();";
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
-      <body className="hub">
+    <html lang="es" className="hub" suppressHydrationWarning>
+      <head>
+        {/* Apply the saved / device light-dark theme before first paint (no flash). */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+      </head>
+      <body>
         <Providers>{children}</Providers>
       </body>
     </html>
