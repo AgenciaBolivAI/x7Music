@@ -1,3 +1,5 @@
+import { hubEn } from './hub';
+
 export const en = {
   nav: {
     home: 'Home',
@@ -1028,4 +1030,5 @@ export const en = {
     submit: 'Sign Document',
     submitting: 'Submitting…',
   },
+  hub: hubEn,
 };

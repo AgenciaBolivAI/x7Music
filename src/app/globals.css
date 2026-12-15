@@ -1,8 +1,66 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ── Color tokens (RGB triplets) ─────────────────────────────────────────────
+   Public site = dark X7 brand. `.hub` = X7 HUB light operations platform
+   (admin + portals), `.hub.dark` = its dark mode. Every Tailwind brand color
+   (and `white`) reads these, so existing pages re-theme without edits. */
+:root {
+  --c-white: 255 255 255;
+  --c-black: 10 10 10;
+  --c-red: 192 57 43;
+  --c-red-light: 231 76 60;
+  --c-red-dark: 150 45 34;
+  --c-gray: 26 26 26;
+  --c-gray-light: 42 42 42;
+  --c-gray-muted: 136 136 136;
+  --c-nav: 13 19 33;
+  --c-nav-text: 203 213 225;
+  --c-accent-soft: 192 57 43;
+  --c-line: 42 42 42;
+  --font-heading: "Playfair Display";
+  --font-body: Inter;
+}
+
+.hub {
+  --c-white: 15 23 42;          /* primary text */
+  --c-black: 244 246 251;       /* page background */
+  --c-gray: 255 255 255;        /* cards */
+  --c-gray-light: 232 236 243;  /* borders, input fill */
+  --c-gray-muted: 100 116 139;  /* secondary text */
+  --c-red: 29 99 237;           /* X7 HUB blue accent */
+  --c-red-light: 59 130 246;
+  --c-red-dark: 30 78 200;
+  --c-accent-soft: 232 240 254;
+  --c-line: 230 234 241;
+  --c-nav: 13 19 33;
+  --c-nav-text: 203 213 225;
+  --font-heading: "Plus Jakarta Sans";
+  --font-body: "Plus Jakarta Sans";
+  color-scheme: light;
+}
+.hub.dark {
+  --c-white: 241 245 249;
+  --c-black: 9 13 24;
+  --c-gray: 17 24 39;
+  --c-gray-light: 31 41 61;
+  --c-gray-muted: 148 163 184;
+  --c-red: 59 130 246;
+  --c-red-light: 96 165 250;
+  --c-red-dark: 37 99 235;
+  --c-accent-soft: 23 37 66;
+  --c-line: 31 41 61;
+  --c-nav: 6 9 18;
+  color-scheme: dark;
+}
+/* White text stays white on accent / solid colored surfaces inside the hub. */
+.hub .bg-brand-red, .hub .btn-primary, .hub .hover\:bg-brand-red:hover, .hub .btn-outline:hover,
+.hub .hub-on-dark {
+  --c-white: 255 255 255;
+}
 
 @layer base {
   * {
@@ -17,6 +75,11 @@
 
   body {
     @apply bg-brand-black text-brand-white font-body antialiased;
+  }
+
+  .hub {
+    @apply bg-brand-black text-brand-white;
+    font-family: var(--font-body), sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -83,6 +146,38 @@
   .rich-content blockquote { @apply border-l-4 border-brand-red pl-4 italic text-brand-gray-muted my-6; }
   .rich-content img { @apply rounded-xl my-6 max-w-full; }
   .rich-content strong { @apply text-white; }
+
+  /* ── X7 HUB component skin ──────────────────────────────────────────────── */
+  .hub .card { @apply rounded-2xl border-hub-line shadow-hub; }
+  .hub .input { @apply bg-brand-gray border-hub-line rounded-xl py-2.5; }
+  .hub .input:focus { @apply border-brand-red ring-2 ring-brand-red/15; }
+  .hub .btn-primary { @apply rounded-xl px-5 py-2.5 shadow-sm; }
+  .hub .btn-outline { @apply rounded-xl px-5 py-2.5; }
+  .hub .badge-pending   { @apply bg-amber-100 text-amber-700; }
+  .hub .badge-confirmed { @apply bg-blue-100 text-blue-700; }
+  .hub .badge-completed, .hub .badge-registered, .hub .badge-replied { @apply bg-emerald-100 text-emerald-700; }
+  .hub .badge-cancelled, .hub .badge-issue { @apply bg-red-100 text-red-700; }
+  .hub .badge-in_progress { @apply bg-violet-100 text-violet-700; }
+  .hub .badge-unread    { @apply bg-blue-100 text-blue-700; }
+  .hub .badge-read      { @apply bg-slate-100 text-slate-600; }
+  .hub.dark .badge-pending   { @apply bg-amber-500/15 text-amber-300; }
+  .hub.dark .badge-confirmed, .hub.dark .badge-unread { @apply bg-blue-500/15 text-blue-300; }
+  .hub.dark .badge-completed, .hub.dark .badge-registered, .hub.dark .badge-replied { @apply bg-emerald-500/15 text-emerald-300; }
+  .hub.dark .badge-cancelled, .hub.dark .badge-issue { @apply bg-red-500/15 text-red-300; }
+  .hub.dark .badge-in_progress { @apply bg-violet-500/15 text-violet-300; }
+  .hub.dark .badge-read { @apply bg-slate-500/15 text-slate-300; }
+
+  .chip { @apply inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold whitespace-nowrap; }
+  .chip-red    { @apply bg-red-50 text-red-600; }
+  .chip-blue   { @apply bg-blue-50 text-blue-700; }
+  .chip-gray   { @apply bg-slate-100 text-slate-600; }
+  .chip-green  { @apply bg-emerald-50 text-emerald-700; }
+  .chip-amber  { @apply bg-amber-50 text-amber-700; }
+  .hub.dark .chip-red   { @apply bg-red-500/15 text-red-300; }
+  .hub.dark .chip-blue  { @apply bg-blue-500/15 text-blue-300; }
+  .hub.dark .chip-gray  { @apply bg-slate-500/15 text-slate-300; }
+  .hub.dark .chip-green { @apply bg-emerald-500/15 text-emerald-300; }
+  .hub.dark .chip-amber { @apply bg-amber-500/15 text-amber-300; }
 }
 
 /* Scrollbar */
@@ -90,3 +185,10 @@
 ::-webkit-scrollbar-track { background: #1A1A1A; }
 ::-webkit-scrollbar-thumb { background: #3A3A3A; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #C0392B; }
+.hub ::-webkit-scrollbar-track { background: transparent; }
+.hub ::-webkit-scrollbar-thumb { background: rgb(var(--c-gray-light)); }
+.hub ::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-red)); }
+
+/* Older admin/portal pages carry their own page padding + max width; inside the
+   hub shell the shell provides both, so let them use the full content column. */
+.hub main > div > .p-6.mx-auto { padding: 0; margin-left: 0; margin-right: 0; max-width: none; }

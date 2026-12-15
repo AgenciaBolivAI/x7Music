@@ -1,3 +1,5 @@
+import { hubEs } from './hub';
+
 export const es = {
   nav: {
     home: 'Inicio',
@@ -1028,4 +1030,5 @@ export const es = {
     submit: 'Firmar Documento',
     submitting: 'Enviando…',
   },
+  hub: hubEs,
 };

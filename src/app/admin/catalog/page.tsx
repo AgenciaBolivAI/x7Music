@@ -28,6 +28,12 @@ export default function AdminCatalogPage() {
   const [statusNote, setStatusNote] = useState('');
   const [newStatus, setNewStatus] = useState<CatalogEntry['status']>('pending');
   const [saving, setSaving] = useState(false);
+  // ?status= deep link (Publishing → registration status tiles)
+  const [statusFilter, setStatusFilter] = useState<string>('');
+  useEffect(() => {
+    const st = new URLSearchParams(window.location.search).get('status');
+    if (st && (STATUS_OPTIONS as readonly string[]).includes(st)) setStatusFilter(st);
+  }, []);
 
   const load = () => {
     setLoading(true);
@@ -84,12 +90,24 @@ export default function AdminCatalogPage() {
   const filtered = entries.filter((e) => {
     const name = getClientName(e.client).toLowerCase();
     const q = search.toLowerCase();
+    if (statusFilter && e.status !== statusFilter) return false;
     return e.title.toLowerCase().includes(q) || name.includes(q);
   });
 
   return (
     <div className="p-6 max-w-5xl mx-auto">
       <h1 className="text-3xl font-heading font-bold text-white mb-6">{t('admin.catalog.title')}</h1>
+      <div className="flex gap-2 flex-wrap mb-4">
+        {['', ...STATUS_OPTIONS].map((st) => (
+          <button
+            key={st || 'all'}
+            onClick={() => { setStatusFilter(st); window.history.replaceState(null, '', st ? `?status=${st}` : window.location.pathname); }}
+            className={`px-3.5 py-1.5 rounded-full text-sm font-semibold border transition-colors ${statusFilter === st ? 'bg-brand-red border-brand-red text-white' : 'bg-brand-gray border-brand-gray-light text-brand-gray-muted hover:text-white'}`}
+          >
+            {st ? t(`hub.status.catalog.${st}`) : t('hub.common.all')}
+          </button>
+        ))}
+      </div>
 
       {/* Edit modal */}
       {editing && (

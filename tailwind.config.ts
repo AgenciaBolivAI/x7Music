@@ -1,27 +1,45 @@
 import type { Config } from 'tailwindcss';
 
+// Colors are CSS variables (RGB triplets) so the X7 HUB (admin + portals) can
+// re-theme every existing page from one place: `.hub` (light) and `.hub.dark`
+// in globals.css. Outside `.hub` the values are the public site's dark brand.
+const v = (name: string) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 export default {
+  darkMode: 'class',
   content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
       colors: {
+        white: v('white'),
         brand: {
-          black: '#0A0A0A',
-          red: '#C0392B',
-          'red-light': '#E74C3C',
-          'red-dark': '#962d22',
-          white: '#FFFFFF',
-          gray: '#1A1A1A',
-          'gray-light': '#2A2A2A',
-          'gray-muted': '#888888',
+          black: v('black'),
+          red: v('red'),
+          'red-light': v('red-light'),
+          'red-dark': v('red-dark'),
+          white: v('white'),
+          gray: v('gray'),
+          'gray-light': v('gray-light'),
+          'gray-muted': v('gray-muted'),
+        },
+        hub: {
+          nav: v('nav'),
+          'nav-text': v('nav-text'),
+          accent: v('red'),
+          'accent-soft': v('accent-soft'),
+          line: v('line'),
         },
       },
       fontFamily: {
-        heading: ['"Playfair Display"', 'serif'],
-        body: ['Inter', 'sans-serif'],
+        heading: ['var(--font-heading)', 'serif'],
+        body: ['var(--font-body)', 'sans-serif'],
+        hub: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
       },
       backgroundImage: {
         'hero-gradient': 'linear-gradient(135deg, #0A0A0A 0%, #1a0505 50%, #0A0A0A 100%)',
+      },
+      boxShadow: {
+        hub: '0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06)',
       },
     },
   },

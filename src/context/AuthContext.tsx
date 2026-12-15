@@ -8,7 +8,9 @@ export interface User {
   firstName: string;
   lastName: string;
   email: string;
-  role: 'client' | 'admin';
+  role: 'client' | 'admin' | 'artist' | 'team';
+  artistId?: string;
+  department?: string;
   company?: string;
   phone?: string;
   avatarUrl?: string;
@@ -35,7 +37,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (!authUser) { setUser(null); return; }
     const { data: p } = await supabase
       .from('profiles')
-      .select('first_name, last_name, role, company, phone, avatar_url')
+      .select('first_name, last_name, role, company, phone, avatar_url, artist_id, department')
       .eq('id', authUser.id)
       .maybeSingle();
     setUser({
@@ -43,7 +45,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       email: authUser.email ?? '',
       firstName: p?.first_name ?? '',
       lastName: p?.last_name ?? '',
-      role: (p?.role as 'client' | 'admin') ?? 'client',
+      role: (p?.role as User['role']) ?? 'client',
+      artistId: p?.artist_id ?? undefined,
+      department: p?.department ?? undefined,
       company: p?.company ?? undefined,
       phone: p?.phone ?? undefined,
       avatarUrl: p?.avatar_url ?? undefined,

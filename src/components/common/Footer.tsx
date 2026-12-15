@@ -155,6 +155,9 @@ const Footer = () => {
             <Link href="/register" className="text-xs text-brand-gray-muted hover:text-white transition-colors">
               {t('footer.createAccount')}
             </Link>
+            <a href="https://bolivai.com" target="_blank" rel="noopener noreferrer" className="text-xs text-brand-gray-muted hover:text-white transition-colors">
+              Made by BolivAI
+            </a>
           </div>
         </div>
       </div>
