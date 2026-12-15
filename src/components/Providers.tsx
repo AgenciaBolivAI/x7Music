@@ -13,7 +13,7 @@ export default function Providers({ children }: { children: ReactNode }) {
         <Toaster
           position="top-right"
           toastOptions={{
-            style: { background: '#1A1A1A', color: '#fff', border: '1px solid #2A2A2A' },
+            style: { background: '#fff', color: '#0F172A', border: '1px solid #E6EAF1', borderRadius: 12 },
           }}
         />
       </AuthProvider>

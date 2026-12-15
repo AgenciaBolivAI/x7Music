@@ -36,7 +36,7 @@ export default {
         hub: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
       },
       backgroundImage: {
-        'hero-gradient': 'linear-gradient(135deg, #0A0A0A 0%, #1a0505 50%, #0A0A0A 100%)',
+        'hero-gradient': 'linear-gradient(135deg, #F4F6FB 0%, #E8F0FE 50%, #F4F6FB 100%)',
       },
       boxShadow: {
         hub: '0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06)',

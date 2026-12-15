@@ -34,8 +34,8 @@ export default function GlobalError({
         style={{
           margin: 0,
           minHeight: '100vh',
-          background: '#0A0A0A',
-          color: '#ffffff',
+          background: '#F4F6FB',
+          color: '#0F172A',
           fontFamily: 'Inter, system-ui, sans-serif',
           display: 'flex',
           flexDirection: 'column',
@@ -45,16 +45,16 @@ export default function GlobalError({
           padding: '2rem',
         }}
       >
-        <p style={{ fontSize: '4.5rem', fontWeight: 800, color: '#C0392B', margin: 0, lineHeight: 1 }}>500</p>
+        <p style={{ fontSize: '4.5rem', fontWeight: 800, color: '#1D63ED', margin: 0, lineHeight: 1 }}>500</p>
         <h1 style={{ fontSize: '1.875rem', margin: '1.5rem 0 0', fontWeight: 700 }}>Something went wrong</h1>
-        <p style={{ color: '#9CA3AF', maxWidth: 420, marginTop: '0.75rem', lineHeight: 1.6 }}>
+        <p style={{ color: '#64748B', maxWidth: 420, marginTop: '0.75rem', lineHeight: 1.6 }}>
           An unexpected error occurred. Please try again in a moment.
         </p>
         <div style={{ marginTop: '2.5rem', display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-          <button type="button" onClick={() => reset()} style={{ ...btn, background: '#C0392B', color: '#fff', border: 'none' }}>
+          <button type="button" onClick={() => reset()} style={{ ...btn, background: '#1D63ED', color: '#fff', border: 'none' }}>
             Try again
           </button>
-          <a href="/" style={{ ...btn, background: 'transparent', color: '#C0392B', border: '1px solid #C0392B' }}>
+          <a href="/" style={{ ...btn, background: 'transparent', color: '#1D63ED', border: '1px solid #1D63ED' }}>
             Back to Home
           </a>
         </div>

@@ -47,7 +47,7 @@ export default function HomePage() {
       <SEO url="/" />
       {/* ── Hero ────────────────────────────────────────────────────────────── */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-brand-black">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(192,57,43,0.15)_0%,_transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(29,99,237,0.12)_0%,_transparent_70%)]" />
         {/* Subtle grid overlay */}
         <div className="absolute inset-0 opacity-5"
           style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px)', backgroundSize: '60px 60px' }} />

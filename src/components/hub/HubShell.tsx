@@ -113,7 +113,7 @@ export default function HubShell({ area, children }: { area: 'admin' | 'portal';
   );
 
   return (
-    <div className={`hub font-hub min-h-screen flex ${dark ? 'dark' : ''}`}>
+    <div className={`hub hub-shell font-hub min-h-screen flex ${dark ? 'dark' : ''}`}>
       {/* Desktop sidebar */}
       <div className="hidden lg:block bg-hub-nav shrink-0">
         <div className="sticky top-0 h-screen">{sidebar}</div>

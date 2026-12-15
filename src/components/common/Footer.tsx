@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Instagram, Facebook, Music, Mail, Send, Check } from 'lucide-react';
+import { Instagram, Facebook, Mail, Send, Check } from 'lucide-react';
 import { subscribeNewsletter } from '@/api/newsletterApi';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -38,16 +38,17 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-brand-gray border-t border-brand-gray-light">
+    <footer className="bg-hub-nav hub-navy">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Brand */}
+          {/* Brand — same wordmark as the X7 HUB sidebar */}
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-brand-red rounded flex items-center justify-center">
-                <Music size={16} className="text-white" />
-              </div>
-              <span className="font-heading font-bold text-white text-lg">X7 MUSIC GROUP</span>
+            <div className="mb-4">
+              <span className="flex items-baseline gap-1.5 font-hub italic font-extrabold text-[30px] leading-none tracking-tight">
+                <span className="text-white">X7</span>
+                <span className="text-[#3B82F6] not-italic">HUB</span>
+              </span>
+              <span className="block mt-1.5 text-[11px] font-semibold tracking-[0.18em] text-brand-gray-muted">X7 MUSIC GROUP</span>
             </div>
             <p className="text-brand-gray-muted text-sm leading-relaxed">
               {t('footer.desc')}

@@ -8,13 +8,13 @@ export const GET = handler(async (req: Request) => {
   const page = (heading: string, message: string) => `
     <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>X7 Music Group</title></head>
-    <body style="margin:0;background:#0A0A0A;font-family:Arial,sans-serif;">
-      <div style="max-width:520px;margin:80px auto;background:#141414;border-radius:12px;
-                  border-top:3px solid #C0392B;padding:40px;text-align:center;color:#d4d4d4;">
-        <h1 style="color:#fff;font-size:22px;margin:0 0 12px;">${heading}</h1>
+    <body style="margin:0;background:#F4F6FB;font-family:'Plus Jakarta Sans',Arial,sans-serif;">
+      <div style="max-width:520px;margin:80px auto;background:#ffffff;border-radius:16px;border:1px solid #E6EAF1;
+                  border-top:3px solid #1D63ED;padding:40px;text-align:center;color:#64748B;">
+        <h1 style="color:#0F172A;font-size:22px;margin:0 0 12px;">${heading}</h1>
         <p style="line-height:1.6;margin:0 0 24px;">${message}</p>
         <a href="${process.env.CLIENT_URL || '/'}"
-           style="color:#C0392B;text-decoration:none;font-weight:bold;">Return to x7musicgroup.com</a>
+           style="color:#1D63ED;text-decoration:none;font-weight:bold;">Return to x7musicgroup.com</a>
       </div>
     </body></html>`;
 

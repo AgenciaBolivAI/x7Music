@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Menu, X, Music, User, LogOut, LayoutDashboard } from 'lucide-react';
+import { Menu, X, User, LogOut, LayoutDashboard } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import clsx from 'clsx';
@@ -31,25 +31,25 @@ const Navbar = () => {
   const linkClass = (to: string) =>
     clsx(
       'text-sm font-medium transition-colors duration-200 hover:text-brand-red',
-      (to === '/' ? pathname === '/' : pathname.startsWith(to)) ? 'text-brand-red' : 'text-gray-300'
+      (to === '/' ? pathname === '/' : pathname.startsWith(to)) ? 'text-brand-red' : 'text-brand-gray-muted'
     );
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-brand-black/90 backdrop-blur-md border-b border-brand-gray-light">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-brand-gray/90 backdrop-blur-md border-b border-hub-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-brand-red rounded flex items-center justify-center">
-              <Music size={16} className="text-white" />
-            </div>
-            <span className="font-heading font-bold text-white text-lg">X7 MUSIC GROUP</span>
+        <div className="flex items-center justify-between h-16 gap-4">
+          {/* Logo — X7 wordmark, same as the X7 HUB sidebar */}
+          <Link href="/" className="flex items-center gap-2.5 shrink-0" aria-label="X7 Music Group">
+            <span className="font-hub italic font-extrabold text-[28px] leading-none tracking-tight text-white">X7</span>
+            <span className="text-[10px] leading-[1.15] font-semibold tracking-[0.18em] text-brand-gray-muted">
+              MUSIC<br />GROUP
+            </span>
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden lg:flex items-center gap-4 xl:gap-6">
+          <div className="hidden lg:flex items-center gap-3 xl:gap-5">
             {navLinks.map((link) => (
-              <Link key={link.to} href={link.to} className={linkClass(link.to)}>
+              <Link key={link.to} href={link.to} className={clsx(linkClass(link.to), "whitespace-nowrap")}>
                 {link.label}
               </Link>
             ))}
@@ -73,7 +73,7 @@ const Navbar = () => {
               <div className="relative">
                 <button
                   onClick={() => setUserMenuOpen(!userMenuOpen)}
-                  className="flex items-center gap-2 text-sm text-gray-300 hover:text-white transition-colors"
+                  className="flex items-center gap-2 text-sm text-brand-gray-muted hover:text-white transition-colors"
                 >
                   <div className="w-8 h-8 bg-brand-gray-light rounded-full flex items-center justify-center">
                     {user?.avatarUrl ? (
@@ -91,7 +91,7 @@ const Navbar = () => {
                     {isAdmin ? (
                       <button
                         onClick={() => { router.push('/admin'); setUserMenuOpen(false); }}
-                        className="w-full flex items-center gap-2 px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-brand-gray-light transition-colors"
+                        className="w-full flex items-center gap-2 px-4 py-2 text-sm text-brand-gray-muted hover:text-white hover:bg-brand-gray-light transition-colors"
                       >
                         <LayoutDashboard size={14} />
                         {t('nav.adminPanel')}
@@ -99,7 +99,7 @@ const Navbar = () => {
                     ) : (
                       <button
                         onClick={() => { router.push('/portal'); setUserMenuOpen(false); }}
-                        className="w-full flex items-center gap-2 px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-brand-gray-light transition-colors"
+                        className="w-full flex items-center gap-2 px-4 py-2 text-sm text-brand-gray-muted hover:text-white hover:bg-brand-gray-light transition-colors"
                       >
                         <LayoutDashboard size={14} />
                         {t('nav.myPortal')}
@@ -107,7 +107,7 @@ const Navbar = () => {
                     )}
                     <button
                       onClick={() => { logout(); setUserMenuOpen(false); }}
-                      className="w-full flex items-center gap-2 px-4 py-2 text-sm text-gray-300 hover:text-brand-red hover:bg-brand-gray-light transition-colors"
+                      className="w-full flex items-center gap-2 px-4 py-2 text-sm text-brand-gray-muted hover:text-brand-red hover:bg-brand-gray-light transition-colors"
                     >
                       <LogOut size={14} />
                       {t('nav.logout')}
@@ -124,7 +124,7 @@ const Navbar = () => {
 
           {/* Mobile hamburger */}
           <button
-            className="lg:hidden text-gray-300 hover:text-white"
+            className="lg:hidden text-brand-gray-muted hover:text-white"
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}

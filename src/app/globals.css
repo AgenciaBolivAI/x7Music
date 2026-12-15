@@ -5,26 +5,11 @@
 @tailwind utilities;
 
 /* ── Color tokens (RGB triplets) ─────────────────────────────────────────────
-   Public site = dark X7 brand. `.hub` = X7 HUB light operations platform
-   (admin + portals), `.hub.dark` = its dark mode. Every Tailwind brand color
-   (and `white`) reads these, so existing pages re-theme without edits. */
-:root {
-  --c-white: 255 255 255;
-  --c-black: 10 10 10;
-  --c-red: 192 57 43;
-  --c-red-light: 231 76 60;
-  --c-red-dark: 150 45 34;
-  --c-gray: 26 26 26;
-  --c-gray-light: 42 42 42;
-  --c-gray-muted: 136 136 136;
-  --c-nav: 13 19 33;
-  --c-nav-text: 203 213 225;
-  --c-accent-soft: 192 57 43;
-  --c-line: 42 42 42;
-  --font-heading: "Playfair Display";
-  --font-body: Inter;
-}
-
+   The X7 HUB design applies to the whole site (Celiel 2026-12-15): <body> has
+   class `hub`; `.hub.dark` is the admin/portal dark mode. Every Tailwind brand
+   color (and `white`) reads these. `.hub-on-dark` keeps text white on dark or
+   photo backgrounds. */
+:root,
 .hub {
   --c-white: 15 23 42;          /* primary text */
   --c-black: 244 246 251;       /* page background */
@@ -61,6 +46,15 @@
 .hub .hub-on-dark {
   --c-white: 255 255 255;
 }
+/* Navy surfaces (footer, sidebar): the dark palette for everything inside. */
+.hub .hub-navy {
+  --c-white: 255 255 255;
+  --c-gray: 22 30 48;
+  --c-gray-light: 38 49 72;
+  --c-gray-muted: 160 174 196;
+  --c-line: 38 49 72;
+  color-scheme: dark;
+}
 
 @layer base {
   * {
@@ -75,6 +69,7 @@
 
   body {
     @apply bg-brand-black text-brand-white font-body antialiased;
+    font-family: var(--font-body), sans-serif;
   }
 
   .hub {
@@ -182,13 +177,13 @@
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #1A1A1A; }
-::-webkit-scrollbar-thumb { background: #3A3A3A; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #C0392B; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(var(--c-gray-light)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-red)); }
 .hub ::-webkit-scrollbar-track { background: transparent; }
 .hub ::-webkit-scrollbar-thumb { background: rgb(var(--c-gray-light)); }
 .hub ::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-red)); }
 
 /* Older admin/portal pages carry their own page padding + max width; inside the
    hub shell the shell provides both, so let them use the full content column. */
-.hub main > div > .p-6.mx-auto { padding: 0; margin-left: 0; margin-right: 0; max-width: none; }
+.hub-shell main > div > .p-6.mx-auto { padding: 0; margin-left: 0; margin-right: 0; max-width: none; }
