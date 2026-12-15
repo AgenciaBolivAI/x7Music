@@ -57,7 +57,7 @@ export default function MusicPage() {
 
   return (
     <div className="pt-24 min-h-screen">
-      <SEO title="Music" description="Stream X7 Music Group releases on Spotify, Apple Music, YouTube, and all major platforms. Singles, EPs, and albums from our Christian artists." url="/music" />
+      <SEO title="Music" description="Stream X7 Music Group releases on Spotify, Apple Music, YouTube, and all major platforms. Singles, EPs, and albums from our artists." url="/music" />
       {/* Hero */}
       <section className="bg-gradient-to-b from-brand-gray to-brand-black py-16 px-4 text-center">
         <h1 className="section-title mb-4">{t('music.title')}</h1>

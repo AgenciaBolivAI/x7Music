@@ -48,7 +48,7 @@ export default function X7MeetingPage() {
 
   return (
     <div className="pt-24 min-h-screen">
-      <SEO title="X7 Meeting" description="Join the X7 Meeting — a quarterly community gathering for Christian artists, producers, and music professionals to connect, learn, and grow together." url="/x7-meeting" />
+      <SEO title="X7 Meeting" description="Join the X7 Meeting — a quarterly community gathering for artists, producers, and music professionals to connect, learn, and grow together." url="/x7-meeting" />
       {/* Hero */}
       <section className="bg-gradient-to-b from-brand-gray to-brand-black py-20 px-4 text-center">
         <p className="text-brand-red font-semibold tracking-widest uppercase text-sm mb-4">{t('x7meeting.communityLabel')}</p>

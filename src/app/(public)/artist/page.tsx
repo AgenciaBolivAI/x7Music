@@ -44,7 +44,7 @@ export default function ArtistPage() {
 
   return (
     <div className="pt-24 min-h-screen">
-      <SEO title="Artists" description="Meet the talented Christian artists of X7 Music Group — from producers to worship leaders building careers with integrity." url="/artist" />
+      <SEO title="Artists" description="Meet the talented artists of X7 Music Group — from producers to worship leaders building careers with integrity." url="/artist" />
       {/* Hero */}
       <section className="bg-gradient-to-b from-brand-gray to-brand-black py-20 px-4 text-center">
         <p className="text-brand-red font-semibold tracking-widest uppercase text-sm mb-4">{t('artist.rosterLabel')}</p>

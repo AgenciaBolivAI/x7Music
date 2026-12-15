@@ -43,7 +43,7 @@ export default function AboutPage() {
     <div className="pt-24 min-h-screen">
       <SEO
         title="About"
-        description="Learn about X7 Music Group, founded by Steven Pantojas — a Christian music label, consulting firm, and publishing company helping artists build sustainable careers."
+        description="Learn about X7 Music Group, founded by Steven Pantojas — a music label, consulting firm, and publishing company helping artists build sustainable careers."
         url="/about"
       />
       {/* Hero */}

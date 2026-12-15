@@ -64,7 +64,7 @@ export default function PublishingPage() {
 
   return (
     <div className="pt-24 min-h-screen">
-      <SEO title="Publishing & Catalog Services" description="X7 Music Group offers PRO registration, MLC setup, copyright filing, distribution, and catalog auditing to help Christian artists collect every royalty they're owed." url="/publishing" />
+      <SEO title="Publishing & Catalog Services" description="X7 Music Group offers PRO registration, MLC setup, copyright filing, distribution, and catalog auditing to help artists collect every royalty they're owed." url="/publishing" />
       {/* Hero */}
       <section className="bg-gradient-to-b from-brand-gray to-brand-black py-20 px-4 text-center">
         <p className="text-brand-red font-semibold tracking-widest uppercase text-sm mb-4">{t('publishing.label')}</p>

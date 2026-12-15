@@ -45,7 +45,7 @@ export default function OpengraphImage() {
             Plataforma de operaciones musicales
           </div>
           <div style={{ display: 'flex', color: '#0F172A', fontSize: 58, fontWeight: 800, lineHeight: 1.15, letterSpacing: -1 }}>
-            Música cristiana, publishing y booking de artistas
+            Música, publishing y booking de artistas
           </div>
           <div style={{ display: 'flex', color: '#64748B', fontSize: 28, marginTop: 26 }}>
             Sello · Consultoría · Publishing · Booking

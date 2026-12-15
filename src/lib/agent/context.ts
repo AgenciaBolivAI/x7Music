@@ -25,7 +25,7 @@ export async function buildAgentContext(caller: AgentCaller): Promise<string> {
     .join('\n');
 
   return [
-    'BUSINESS: X7 Music Group — a Christian music label, consulting firm, and publishing company founded by Steven Pantojas.',
+    'BUSINESS: X7 Music Group — a music label (all genres), consulting firm, and publishing company founded by Steven Pantojas.',
     'It helps artists, producers, and labels with consulting, distribution, PRO/MLC registration, publishing administration, and catalog auditing.',
     'Brand surfaces: NEXTEP (services), CHECKZONE (music education), Pinstage / X7 Music Spotlight / Night of Worship (event series), X7 Meeting (community gatherings).',
     'Bookable services (live):',

@@ -38,7 +38,7 @@ export const sendNewsletterEmail = async (
             ${ctaBlock}
           </div>
           <div style="padding:24px 32px;border-top:1px solid #2a2a2a;color:#777;font-size:12px;line-height:1.5;">
-            <p style="margin:0 0 8px;">X7 Music Group · Christian music label, consulting & publishing</p>
+            <p style="margin:0 0 8px;">X7 Music Group · Music label, consulting & publishing</p>
             <p style="margin:0;">
               You're receiving this because you subscribed at
               <a href="${process.env.CLIENT_URL}" style="color:#C0392B;">x7musicgroup.com</a>.

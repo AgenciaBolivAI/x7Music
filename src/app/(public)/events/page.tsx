@@ -91,7 +91,7 @@ export default function EventsPage() {
 
   return (
     <div className="pt-24 min-h-screen">
-      <SEO title="Events" description="Upcoming X7 Music Group events — X7 Music Spotlight, Night of Worship, and community meetings for Christian artists and professionals." url="/events" />
+      <SEO title="Events" description="Upcoming X7 Music Group events — X7 Music Spotlight, Night of Worship, and community meetings for artists and music professionals." url="/events" />
       {/* Hero */}
       <section className="bg-gradient-to-b from-brand-gray to-brand-black py-16 px-4 text-center">
         <h1 className="section-title mb-4">{t('events.title')}</h1>

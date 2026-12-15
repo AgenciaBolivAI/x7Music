@@ -19,7 +19,7 @@ function resolveSiteUrl(): URL {
 }
 
 const description =
-  'X7 Music Group — Christian music label, consulting, publishing, and distribution services. Book a session with Steven Pantojas today.';
+  'X7 Music Group — music label, consulting, publishing, artist booking and distribution services. Book a session with Steven Pantojas today.';
 
 export const metadata: Metadata = {
   metadataBase: resolveSiteUrl(),

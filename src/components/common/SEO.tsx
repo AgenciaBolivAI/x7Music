@@ -13,7 +13,7 @@ interface SEOProps {
 const SITE_NAME = 'X7 Music Group';
 const BASE_URL = 'https://x7musicgroup.com';
 const DEFAULT_DESC =
-  'X7 Music Group — Christian music label, consulting, publishing, and distribution services. Book a session with Steven Pantojas today.';
+  'X7 Music Group — music label, consulting, publishing, artist booking and distribution services. Book a session with Steven Pantojas today.';
 
 /**
  * Client-side document head manager — a drop-in replacement for the old
